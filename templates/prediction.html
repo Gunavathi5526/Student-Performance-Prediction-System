@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prediction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel">
+    <span class="badge">Prediction Engine</span>
+    <h2 class="hero-title">Predict Student Performance</h2>
+    <p class="subtitle">Enter a Student ID to load details from the dataset and predict PASS or FAIL.</p>
+    <form method="POST" class="form-grid" id="predictForm" novalidate>
+      <div>
+        <label>Student ID</label>
+        <input type="text" name="student_id" placeholder="e.g. STU-001" value="{{ student_id_value or '' }}" required>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary" type="submit" id="predictBtn">Get Result</button>
+        <a class="btn btn-secondary" href="/dashboard">Back to Dashboard</a>
+        <a class="btn btn-secondary" href="/students">View Students</a>
+      </div>
+    </form>
+
+    <div class="live-status" id="liveStatus" style="display:none;">
+      <div class="t">
+        <span>Analyzing student profile</span>
+        <span style="color: rgba(242,247,255,0.85); font-weight: 600;">Please wait...</span>
+      </div>
+      <div class="progress" aria-hidden="true">
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    {% if result_record %}
+    <div class="result" id="result">
+      <div class="result-head">
+        <strong>Student Details and Prediction</strong>
+        {% if result_record.Predicted_Result %}
+          {% set _pred = result_record.Predicted_Result | upper %}
+          <span class="chip {% if _pred == 'PASS' %}pass{% else %}fail{% endif %}">
+            Predicted: {{ _pred }}
+          </span>
+        {% endif %}
+      </div>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Student_ID</th>
+            <th>student_Name</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Email</th>
+            <th>Attendance</th>
+            <th>Internal_Marks</th>
+            <th>Study_Hours</th>
+            <th>Actual</th>
+            <th>Predicted</th>
+            <th>PASS Prob.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ result_record.Student_ID }}</td>
+            <td>{{ result_record.student_Name }}</td>
+            <td>{{ result_record.Department }}</td>
+            <td>{{ result_record.Year }}</td>
+            <td>{{ result_record.Email }}</td>
+            <td>{{ result_record.Attendance }}</td>
+            <td>{{ result_record.Internal_Marks }}</td>
+            <td>{{ result_record.Study_Hours }}</td>
+            <td>{{ result_record.Actual_Result }}</td>
+            <td><strong>{{ result_record.Predicted_Result }}</strong></td>
+            <td>
+              {% if result_record.PASS_Probability is not none %}
+                {{ (result_record.PASS_Probability * 100) | round(1) }}%
+              {% else %}
+                N/A
+              {% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {% if result_record.Performance %}
+    <div class="result">
+      <strong>Performance Summary (vs Dataset)</strong>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Percentile</th>
+            <th>Band</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in result_record.Performance %}
+          <tr>
+            <td>{{ item.label }}</td>
+            <td>
+              {% if item.value is not none %}
+                {{ item.value }}
+              {% else %}
+                N/A
+              {% endif %}
+            </td>
+            <td>
+              {% if item.percentile is not none %}
+                {{ item.percentile }}%
+              {% else %}
+                N/A
+              {% endif %}
+            </td>
+            <td><strong>{{ item.band }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+  </section>
+</main>
+
+<script>
+  (function () {
+    var form = document.getElementById("predictForm");
+    var btn = document.getElementById("predictBtn");
+    var live = document.getElementById("liveStatus");
+    if (!form || !btn || !live) return;
+
+    form.addEventListener("submit", function () {
+      btn.classList.add("is-loading");
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = "Analyzing...";
+      live.style.display = "block";
+    });
+
+    // If the server rendered a result, bring it into view nicely.
+    var result = document.getElementById("result");
+    if (result) {
+      try { result.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    }
+  })();
+</script>
+</body>
+</html>

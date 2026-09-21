@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel">
+    <span class="badge">Command Center</span>
+    <h2 class="hero-title">Student Performance Dashboard</h2>
+    <p class="subtitle">Welcome, <strong>{{ user }}</strong>. Monitor input quality and run predictions from one place.</p>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="k">Attendance Signal</div>
+        <div class="v">High Impact</div>
+      </div>
+      <div class="stat">
+        <div class="k">Internal Marks</div>
+        <div class="v">Core Indicator</div>
+      </div>
+      <div class="stat">
+        <div class="k">Study Hours</div>
+        <div class="v">Behavior Metric</div>
+      </div>
+    </div>
+    <div class="row">
+      <a class="btn btn-primary" href="/prediction">Start Prediction</a>
+      <a class="btn btn-secondary" href="/students">View Students</a>
+      <a class="btn btn-secondary" href="/students/add">Add Student</a>
+      <a class="btn btn-secondary" href="/insights">Insights</a>
+      <a class="btn btn-danger" href="/logout">Logout</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel">
+    <span class="badge">Dataset </span>
+    <h2 class="hero-title">All Students</h2>
+    <p class="subtitle">Search by ID, name, or department. Click a Student ID to predict.</p>
+
+    <form method="GET" class="form-grid">
+      <div>
+        <label>Search</label>
+        <input type="text" name="q" placeholder="e.g. STU-001 or Computer Science" value="{{ q or '' }}">
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-primary" href="/students/add">Add Student</a>
+        <a class="btn btn-secondary" href="/insights">Insights</a>
+        <a class="btn btn-secondary" href="/dashboard">Back to Dashboard</a>
+      </div>
+    </form>
+
+    <div class="result">
+      <strong>Dataset Records</strong>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Student_ID</th>
+            <th>student_Name</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Email</th>
+            <th>Attendance</th>
+            <th>Internal_Marks</th>
+            <th>Study_Hours</th>
+            <th>Result</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td><a href="/prediction?student_id={{ r.Student_ID }}">{{ r.Student_ID }}</a></td>
+            <td>{{ r.student_Name }}</td>
+            <td>{{ r.Department }}</td>
+            <td>{{ r.Year }}</td>
+            <td>{{ r.Email }}</td>
+            <td>{{ r.Attendance }}</td>
+            <td>{{ r.Internal_Marks }}</td>
+            <td>{{ r.Study_Hours }}</td>
+            <td><strong>{{ r.Result }}</strong></td>
+            <td>
+              <form method="POST" action="/students/delete/{{ r.Student_ID }}" onsubmit="return confirm('Delete ' + '{{ r.Student_ID }}' + '?');">
+                <button class="btn btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

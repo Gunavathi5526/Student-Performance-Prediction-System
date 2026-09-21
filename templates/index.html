@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Performance Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel landing">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">SP</div>
+        <div>
+          <div class="brand-title">Student Performance Intelligence</div>
+          <div class="brand-sub">Dataset-driven PASS/FAIL prediction</div>
+        </div>
+      </div>
+      <div class="row">
+        <a class="btn btn-secondary" href="/insights">Insights</a>
+        {% if session.get('user') %}
+          <a class="btn btn-primary" href="/dashboard">Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary" href="/login">Admin Login</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <span class="badge">Welcome</span>
+        <h1 class="hero-title">Predict PASS or FAIL with clarity, not guesswork.</h1>
+        <p class="subtitle">Type a Student ID, instantly load their dataset record, and generate a machine-learning prediction with a clean performance summary.</p>
+
+        <div class="row hero-cta">
+          <a class="btn btn-primary" href="/prediction">Start Prediction</a>
+          <a class="btn btn-secondary" href="/students">Manage Students</a>
+        </div>
+
+        <div class="mini-note">
+          Live dataset: <strong>{{ insights.total_students }}</strong> students, <strong>{{ insights.pass_rate }}%</strong> pass rate.
+          <span class="muted">Updated {{ insights.updated_at }}</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stack">
+          <div class="stack-card glow">
+            <div class="stack-k">Pass Rate</div>
+            <div class="stack-v">{{ insights.pass_rate }}%</div>
+            <div class="meter">
+              <div class="meter-bar" style="width: {{ insights.pass_rate }}%;"></div>
+            </div>
+            <div class="stack-s">{{ insights.pass_count }} PASS, {{ insights.fail_count }} FAIL</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-k">Average Signals</div>
+            <div class="pill-row">
+              <span class="pill">Attendance: {% if insights.avg_attendance is not none %}{{ insights.avg_attendance }}{% else %}N/A{% endif %}</span>
+              <span class="pill">Internal: {% if insights.avg_internal is not none %}{{ insights.avg_internal }}{% else %}N/A{% endif %}</span>
+              <span class="pill">Hours: {% if insights.avg_hours is not none %}{{ insights.avg_hours }}{% else %}N/A{% endif %}</span>
+            </div>
+            <div class="stack-s">Clean, fast, interpretable metrics.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-h">One ID, full profile</div>
+        <div class="feature-p">Loads student details directly from `dataset.csv` and displays them in a clear table.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-h">ML prediction</div>
+        <div class="feature-p">Random Forest classifier trained on Attendance, Internal Marks, and Study Hours.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-h">Admin controls</div>
+        <div class="feature-p">Add and delete students, then predict with the latest dataset instantly.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-h">Project insights</div>
+        <div class="feature-p">Pass rate, averages, and department/year breakdown in a dedicated insights view.</div>
+      </div>
+    </div>
+
+    <div class="row footer-cta">
+      <a class="btn btn-secondary" href="/insights">Explore Insights</a>
+      {% if session.get('user') %}
+        <a class="btn btn-primary" href="/students/add">Add Student</a>
+      {% else %}
+        <a class="btn btn-primary" href="/login">Login as Admin</a>
+      {% endif %}
+    </div>
+  </section>
+</main>
+</body>
+</html>

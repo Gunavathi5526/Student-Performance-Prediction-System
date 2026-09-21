@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Student</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel">
+    <span class="badge">Admin</span>
+    <h2 class="hero-title">Add Student Details</h2>
+    <p class="subtitle">This will update `dataset.csv` and refresh the prediction model automatically.</p>
+
+    <form method="POST" class="form-grid">
+      <div>
+        <label>Student ID</label>
+        <input type="text" name="Student_ID" placeholder="e.g. STU-016" value="{{ form.Student_ID or '' }}" required>
+      </div>
+
+      <div>
+        <label>Student Name</label>
+        <input type="text" name="student_Name" value="{{ form.student_Name or '' }}" required>
+      </div>
+
+      <div>
+        <label>Department</label>
+        <input type="text" name="Department" value="{{ form.Department or '' }}" required>
+      </div>
+
+      <div>
+        <label>Year</label>
+        <input type="number" name="Year" min="1" value="{{ form.Year or '' }}" required>
+      </div>
+
+      <div>
+        <label>Email (optional)</label>
+        <input type="email" name="Email" value="{{ form.Email or '' }}">
+      </div>
+
+      <div>
+        <label>Attendance</label>
+        <input type="number" step="any" name="Attendance" value="{{ form.Attendance or '' }}" required>
+      </div>
+
+      <div>
+        <label>Internal Marks</label>
+        <input type="number" step="any" name="Internal_Marks" value="{{ form.Internal_Marks or '' }}" required>
+      </div>
+
+      <div>
+        <label>Study Hours</label>
+        <input type="number" step="any" name="Study_Hours" value="{{ form.Study_Hours or '' }}" required>
+      </div>
+
+      <div>
+        <label>Actual Result (for dataset)</label>
+        <input type="text" name="Result" placeholder="PASS or FAIL" value="{{ form.Result or 'PASS' }}" required>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary" type="submit">Add Student</button>
+        <a class="btn btn-secondary" href="/students">Back to Students</a>
+        <a class="btn btn-secondary" href="/dashboard">Dashboard</a>
+      </div>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
+

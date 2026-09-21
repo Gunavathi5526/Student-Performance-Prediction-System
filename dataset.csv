@@ -1,0 +1,32 @@
+Student_ID,student_Name,Department,Year,Email,Attendance,Internal_Marks,Study_Hours,Result
+STU-01,John S,Computer Science,3,john@email.com,85.0,78.0,5.0,PASS
+STU-02,Kamesh D,Computer Science,3,kamesh@email.com,92.0,88.0,5.0,PASS
+STU-03,Arjun kumar V,Computer Science,3,arjunkumar@email.com,45.0,35.0,5.0,FAIL
+STU-04,Ram kumar S,Computer Science,3,ramkumar@email.com,47.0,65.0,4.0,FAIL
+STU-05,Charlie G,Computer Science,3,charlie@email.com,55.0,45.0,3.0,PASS
+STU-06,David S,Computer Science,3,david@email.com,35.0,25.0,5.0,FAIL
+STU-07,Ajith Davis S,Computer Science,3,ajithdavis@email.com,88.0,82.0,5.0,PASS
+STU-08,Charles N,Computer Science,3,charles@email.com,65.0,55.0,3.0,PASS
+STU-09,karthik R,Computer Science,3,karthik@email.com,42.0,30.0,4.0,FAIL
+STU-10,krishna P,Computer Science,3,krishna@email.com,40.0,90.0,4.0,FAIL
+STU-11,Sanjay L,Computer Science,3,sanjay@email.com,80.0,75.0,5.0,PASS
+STU-12,Raj kumar B,Computer Science,3,Rajkumar @email.com,70.0,60.0,4.0,PASS
+STU-13,Harish V,Computer Science,3,harish@email.com,50.0,40.0,4.0,FAIL
+STU-14,Arjun K,Computer Science,3,arjun@email.com,85.0,80.0,5.0,PASS
+STU-15,lavanya M,Computer Sciencecs,3,,,,,
+STU-16,Kavya R,Computer Science,3,kavya@123,77.0,10.0,26.0,FAIL
+STU-17,Kajal G,computer science,3,kajal054@gmail.com,90.0,35.0,5.0,PASS
+STU-18,Swetha R,computer science,3,swetha@gmail.com,85.0,78.0,5.0,PASS
+STU-19,Magisha V,computer science,3,magisha@gmail.com,70.0,65.0,5.0,PASS
+STU-20,Priya S,computer science,3,priyas@gmail.com,80.0,75.0,5.0,PASS
+STU-21,Aishwariya D,computer science,3,aishwariya@gmail.com,45.0,55.0,4.0,FAIL
+STU-22,Pavithra R,computer science,3,pavithra@gmail.com,75.0,65.0,4.0,PASS
+STU-23,Gopika Devi,computer science,3,gopikadevi@gmail.com,80.0,75.0,5.0,PASS
+STU-24,Isabella Martinez,computer science,3,isabellamartinez@gmail.com,60.0,50.0,4.0,PASS
+STU-25,ANITA SINGH,computer science,3,anitasingh@gmail.com,40.0,65.0,4.0,FAIL
+STU-26,Monisha K,computer science,3,monisha@gmail.com,70.0,60.0,4.0,PASS
+STU-27,Priya Sharma,computer science,3,priyasharma@gmail.com,80.0,75.0,5.0,PASS
+STU-28,Deepika E,computer science,3,deepika@gmail.com,42.0,65.0,4.0,FAIL
+STU-29,Karynya B,computer science,3,karynya@gmail.com,65.0,55.0,4.0,PASS
+STU-30,Sariga G,computer science,3,sariga@gmail.com,46.0,75.0,5.0,FAIL
+STU-31,Rekka,computer science,3,Rekka122@gmail.com,75.0,65.0,5.0,PASS

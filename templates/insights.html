@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Insights</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<main class="shell">
+  <section class="panel">
+    <div class="topbar">
+      <div>
+        <span class="badge">Analytics</span>
+        <h2 class="hero-title">Project Insights</h2>
+        <p class="subtitle">Live summary from `dataset.csv` (updated {{ insights.updated_at }}).</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-secondary" href="/">Home</a>
+        {% if is_admin %}
+          <a class="btn btn-secondary" href="/dashboard">Dashboard</a>
+          <a class="btn btn-primary" href="/students">Manage Students</a>
+        {% else %}
+          <a class="btn btn-primary" href="/login">Admin Login</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-k">Total Students</div>
+        <div class="card-v">{{ insights.total_students }}</div>
+        <div class="card-s">Records in dataset</div>
+      </div>
+      <div class="card">
+        <div class="card-k">Pass Rate</div>
+        <div class="card-v">{{ insights.pass_rate }}%</div>
+        <div class="meter">
+          <div class="meter-bar" style="width: {{ insights.pass_rate }}%;"></div>
+        </div>
+        <div class="card-s">{{ insights.pass_count }} PASS, {{ insights.fail_count }} FAIL</div>
+      </div>
+      <div class="card">
+        <div class="card-k">Data Quality</div>
+        <div class="card-v">{{ insights.missing_email }}</div>
+        <div class="card-s">Missing emails</div>
+      </div>
+      <div class="card">
+        <div class="card-k">Averages</div>
+        <div class="card-v">
+          {% if insights.avg_attendance is not none %}{{ insights.avg_attendance }}{% else %}N/A{% endif %}
+          <span class="muted">Attendance</span>
+        </div>
+        <div class="card-s">
+          Internal:
+          {% if insights.avg_internal is not none %}{{ insights.avg_internal }}{% else %}N/A{% endif %}
+          , Hours:
+          {% if insights.avg_hours is not none %}{{ insights.avg_hours }}{% else %}N/A{% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if insights.dept_rows %}
+    <div class="section">
+      <div class="section-h">
+        <strong>Department Breakdown</strong>
+        <span class="hint">Count and pass rate</span>
+      </div>
+      <div class="barlist">
+        {% for d in insights.dept_rows %}
+        <div class="barrow">
+          <div class="barrow-l">
+            <div class="barrow-t">{{ d.name }}</div>
+            <div class="barrow-s">{{ d.count }} students</div>
+          </div>
+          <div class="barrow-r">
+            <div class="meter thin">
+              <div class="meter-bar" style="width: {{ d.pass_rate }}%;"></div>
+            </div>
+            <div class="barrow-p">{{ d.pass_rate }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if insights.year_rows %}
+    <div class="section">
+      <div class="section-h">
+        <strong>Year Breakdown</strong>
+        <span class="hint">Count and pass rate</span>
+      </div>
+      <div class="barlist">
+        {% for y in insights.year_rows %}
+        <div class="barrow">
+          <div class="barrow-l">
+            <div class="barrow-t">Year {{ y.year }}</div>
+            <div class="barrow-s">{{ y.count }} students</div>
+          </div>
+          <div class="barrow-r">
+            <div class="meter thin">
+              <div class="meter-bar" style="width: {{ y.pass_rate }}%;"></div>
+            </div>
+            <div class="barrow-p">{{ y.pass_rate }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if is_admin %}
+      {% if insights.top_performers %}
+      <div class="section">
+        <div class="section-h">
+          <strong>Top Performers</strong>
+          <span class="hint">Highest internal marks</span>
+        </div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Student_ID</th>
+              <th>student_Name</th>
+              <th>Department</th>
+              <th>Internal_Marks</th>
+              <th>Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in insights.top_performers %}
+            <tr>
+              <td>{{ r.Student_ID }}</td>
+              <td>{{ r.student_Name }}</td>
+              <td>{{ r.Department }}</td>
+              <td><strong>{{ r.Internal_Marks }}</strong></td>
+              <td><a class="btn btn-secondary" href="/prediction?student_id={{ r.Student_ID }}">Predict</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      {% if insights.at_risk %}
+      <div class="section">
+        <div class="section-h">
+          <strong>At Risk</strong>
+          <span class="hint">Lowest PASS probability (model-based)</span>
+        </div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Student_ID</th>
+              <th>student_Name</th>
+              <th>Department</th>
+              <th>PASS Prob.</th>
+              <th>Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in insights.at_risk %}
+            <tr>
+              <td>{{ r.Student_ID }}</td>
+              <td>{{ r.student_Name }}</td>
+              <td>{{ r.Department }}</td>
+              <td><strong>{{ r.pass_probability }}%</strong></td>
+              <td><a class="btn btn-secondary" href="/prediction?student_id={{ r.Student_ID }}">Predict</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="section">
+        <div class="section-h">
+          <strong>More Insights</strong>
+          <span class="hint">Admin-only</span>
+        </div>
+        <p class="subtitle" style="margin: 10px 0 0;">Login as admin to see rankings and model-based at-risk list.</p>
+      </div>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
+

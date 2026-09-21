@@ -1,6 +1,6 @@
 # Student Performance Prediction & Management System
 # 1. Project Overview
-      The **Student Performance Prediction & Management System** is a web-based application developed using Python          and Flask. The system is designed to manage student information, analyze academic performance, and predict
+      The Student Performance Prediction & Management System is a web-based application developed using Python          and Flask. The system is designed to manage student information, analyze academic performance, and predict
       student results using a machine learning model.
   Objective
   •	Manage student academic information
@@ -36,6 +36,7 @@
 # 2.5 Dataset Management
       The system uses a CSV dataset to store student information and provides functionality to load and reload 
       the dataset.
+      
 # 3 Dataset Information
     The project uses a student performance dataset containing the following columns:
     •	Student_ID 
@@ -61,14 +62,17 @@
       The prediction functionality is integrated into the Flask application.
       The system accepts relevant student performance information and uses the trained model to generate 
       a predicted result.
+      
 # 4.3 Model Loading
       The trained model is loaded by the Flask application when required for prediction.
       This allows the application to use the previously trained model without training it every time the 
       application starts.
+      
 # 5 Web Application
     The application is developed using the Flask framework.
     Application Components
     app.py
+    
     The app.py file handles the main application logic, including:
       •	Loading the dataset 
       •	Managing student records 
@@ -145,6 +149,7 @@
       Prediction
               ↓
       Student Performance Result
+      
       The trained model is stored separately so that it can be loaded and used by the application.
 
 # 11. Requirements
@@ -152,6 +157,7 @@
       requirements.txt
       Install them using:
       pip install -r requirements.txt
+      
       The project demonstrates the practical application of:
       •	Python programming 
       •	Flask web development 
@@ -159,4 +165,4 @@
       •	Machine Learning 
       •	HTML and CSS 
       •	Data-driven student performance analysis 
-      The system provides a foundation that can be further enhanced with advanced analytics, database connectivity,          improved Machine Learning models, and cloud deployment.
+      The system provides a foundation that can be further enhanced with advanced analytics, database connectivity,         improved Machine Learning models, and cloud deployment.

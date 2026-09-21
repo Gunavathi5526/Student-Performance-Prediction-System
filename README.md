@@ -1,8 +1,8 @@
 # Student Performance Prediction & Management System
-# 1. Project Overview
-      The Student Performance Prediction & Management System is a web-based application developed using Python          and Flask. The system is designed to manage student information, analyze academic performance, and predict
-      student results using a machine learning model.
-  Objective
+# 1 Project Overview
+      The Student Performance Prediction & Management System is a web-based application developed using Python and Flask.
+      The system is designed to manage student information, analyze academic performance, and predictstudent results using a machine learning model.
+# Objective
   •	Manage student academic information
   •	Store and retrieve student records
   •	Analyze student performance
@@ -10,7 +10,7 @@
   •	Provide a user-friendly web interface
   •	Display student performance insights
 
-# 2. System Features
+# 2 System Features
  # 2.1 Student Management
         The application provides functionality to manage student information including:
           •	Student ID
@@ -94,7 +94,7 @@
       ├── insights.html
       └── prediction.html
       
-# 7. Project Structure
+# 7 Project Structure
      student-performance/
       │
       ├── models/
@@ -118,7 +118,7 @@
       ├── train_model.py
       └── README.md
 
-# 8. Data Processing
+# 8 Data Processing
     The application uses Pandas for handling and processing student data.
     The dataset can be loaded into a Pandas DataFrame and processed before being displayed or used for prediction.
     The application also maintains a predefined dataset column structure:
@@ -132,13 +132,13 @@
     •	 Study Hours
     •	Result
 
-# 9. Dataset Reload Functionality
+# 9 Dataset Reload Functionality
   The application includes a dataset reload mechanism.
   The reload functionality allows the application to refresh student data from the dataset without restarting
   the complete application.
   This helps keep the application data synchronized with the CSV file.
   
-# 10. Prediction Workflow
+# 10 Prediction Workflow
       The general prediction workflow is:
       Student Information
               ↓
@@ -152,7 +152,7 @@
       
       The trained model is stored separately so that it can be loaded and used by the application.
 
-# 11. Requirements
+# 11 Requirements
       The required Python packages are provided in:
       requirements.txt
       Install them using:
@@ -165,4 +165,4 @@
       •	Machine Learning 
       •	HTML and CSS 
       •	Data-driven student performance analysis 
-      The system provides a foundation that can be further enhanced with advanced analytics, database connectivity,         improved Machine Learning models, and cloud deployment.
+      The system provides a foundation that can be further enhanced with advanced analytics, database connectivity, improved Machine Learning models, and cloud deployment.
